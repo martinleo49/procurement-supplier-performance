@@ -1,5 +1,4 @@
 # Procurement & Supplier Performance Analytics
-# Procurement & Supplier Performance Analytics
 
 Portfolio project that analyzes the supplier performance of a fictional importer. **All data is fictitious.**
 
