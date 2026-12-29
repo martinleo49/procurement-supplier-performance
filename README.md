@@ -1,32 +1,46 @@
 # Procurement & Supplier Performance Analytics
 
-Portfolio project that analyzes the supplier performance of a fictional importer. **All data is fictitious.**
+Portfolio project that analyzes the supplier performance of a fictional importer, using PostgreSQL, SQL and Power BI. **All data is fictitious.**
 
-**Status:** in progress (planning completed)
+**Status:** completed
+
+## Dashboard
+
+![Power BI dashboard](dashboard.png)
+
+## Results
+
+| Total Spend (USD) | OTIF | Average Lead Time | Defect Rate |
+|---|---|---|---|
+| 1,082,290 | 71.36% | 33.11 days | 1.87% |
+
+| Supplier | Score | Decision |
+|---|---|---|
+| Shenzhen Nova Tech | 97.8 | Keep |
+| Bavaria Precision GmbH | 91.5 | Keep |
+| Texas ChemSupply | 87.7 | Keep |
+| Seoul Circuit Co | 87.2 | Keep |
+| Hanoi Pack Solutions | 77.4 | Monitor |
+| Lima Textiles | 74.9 | Monitor |
+| Mumbai Boxworks | 58.8 | Replace |
+| Milano Meccanica | 35.7 | Replace |
+
+## Key Findings
+
+- **Milano Meccanica** delivers only 25% of orders on time and in full, with a 5.05% defect rate and prices 6% above the agreed value.
+- **Mumbai Boxworks** reaches 48% OTIF, with a 3.08% defect rate and prices 3% above the agreed value.
+- Together, these two suppliers represent 23.6% of total spend.
+- **Replacement risk:** Gear Set is supplied only by Milano and Cardboard Box only by Mumbai, so alternatives must be qualified first.
+- **Dependency risk:** Chemicals has a single supplier (Texas ChemSupply), with 20.9% of spend.
 
 ## Business Questions
 
 1. Which suppliers deliver on time and in full?
 2. What is the average lead time per supplier, and how much does it vary?
 3. Which suppliers have the most quality issues?
-4. Where is the spend concentrated, by supplier, category and country, and which categories depend on a single supplier?
+4. Where is the spend concentrated, and which categories depend on a single supplier?
 5. How do paid prices compare to agreed prices, and how have they changed over time?
 6. Which suppliers should we keep, monitor or replace?
-
-## KPIs
-
-| KPI | Formula |
-|---|---|
-| OTIF % | orders on time and in full / received orders × 100 |
-| Average Lead Time (days) | average of (received date − order date) |
-| Lead Time Variability (days) | standard deviation of lead time |
-| Defect Rate % | defective units / received units × 100 |
-| Spend Share % | group spend / total spend × 100 |
-| Single-Source Categories | categories with only one supplier |
-| Price Variance % | (paid price − agreed price) / agreed price × 100 |
-| Price Change % | (year average price − previous year average) / previous year average × 100 |
-
-Spend = received quantity × paid unit price.
 
 ## Supplier Score (0–100)
 
@@ -39,8 +53,6 @@ Spend = received quantity × paid unit price.
 
 **Keep:** 80 or higher · **Monitor:** 60 to below 80 · **Replace:** below 60
 
-Weights and thresholds are project assumptions, not a market standard.
-
 ## Data Model
 
 ```mermaid
@@ -48,38 +60,15 @@ erDiagram
     suppliers ||--o{ purchase_orders : receives
     products ||--o{ purchase_orders : includes
     purchase_orders ||--o| goods_receipts : has
-
-    suppliers {
-        int supplier_id PK
-        string supplier_name
-        string country
-    }
-    products {
-        int product_id PK
-        string product_name
-        string category
-    }
-    purchase_orders {
-        int po_id PK
-        int supplier_id FK
-        int product_id FK
-        date order_date
-        date promised_date
-        int ordered_qty
-        decimal agreed_unit_price
-    }
-    goods_receipts {
-        int receipt_id PK
-        int po_id FK
-        date received_date
-        int received_qty
-        int defective_qty
-        decimal paid_unit_price
-    }
 ```
 
-**Assumptions:** one product per order, at most one receipt per order, all values in USD.
+## How to Reproduce
 
-## Tools
+1. Create a PostgreSQL database named `procurement_db`.
+2. Run `sql/01_schema.sql`, `sql/02_data.sql` and `sql/03_analysis.sql`, in this order.
+3. In Power BI, connect to the views `vw_received_orders` and `vw_supplier_scorecard`.
 
-PostgreSQL · SQL · Power BI · GitHub
+## Limitations
+
+- The data is fictitious, and supplier behavior (including the yearly price increase) was designed for this exercise.
+- Score weights and thresholds are project assumptions, not a market standard.
