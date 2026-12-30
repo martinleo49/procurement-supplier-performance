@@ -93,4 +93,4 @@ erDiagram
 
 Orders without receipt count as failures once the promised date has passed (cutoff: 2026-12-27). Orders still within the deadline are not evaluated.
 
-
+**Defective items:** OTIF measures delivery time and received quantity only. Defective units still count as delivered, because quality is measured separately by Defect Rate (30% of the Supplier Score).
