@@ -95,7 +95,16 @@ Orders without receipt count as failures once the promised date has passed (cuto
 
 **Defective items:** OTIF measures delivery time and received quantity only. Defective units still count as delivered, because quality is measured separately by Defect Rate (30% of the Supplier Score).
 
-
 ## SQL Evidence
 
 ![SQL query results](sql_results.png)
+
+### Delivery performance
+
+![Delivery performance query](sql_delivery.png)
+
+### Spend by category
+
+![Spend by category query](sql_spend.png)
+
+**Reproduction test:** the three scripts run without errors on an empty database (tested on PostgreSQL 16).
