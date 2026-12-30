@@ -1,29 +1,38 @@
 -- Procurement & Supplier Performance: analysis
 
--- Base view: one row per received order
+-- Base view: one row per purchase order, including open orders
+-- Analysis cutoff: 2026-12-27
+-- Overdue orders without receipt count as OTIF failures
 CREATE OR REPLACE VIEW vw_received_orders AS
 SELECT o.po_id, s.supplier_id, s.supplier_name, s.country,
        p.product_name, p.category, o.order_date,
        o.ordered_qty, r.received_qty, r.defective_qty,
        o.agreed_unit_price, r.paid_unit_price,
        r.received_date - o.order_date AS lead_time_days,
-       CASE WHEN r.received_date <= o.promised_date
-             AND r.received_qty >= o.ordered_qty THEN 1 ELSE 0 END AS is_otif,
-       r.received_qty * r.paid_unit_price AS spend
+       CASE
+           WHEN r.po_id IS NOT NULL THEN
+               CASE WHEN r.received_date <= o.promised_date
+                     AND r.received_qty >= o.ordered_qty THEN 1 ELSE 0 END
+           WHEN o.promised_date < DATE '2026-12-27' THEN 0
+       END AS is_otif,
+       r.received_qty * r.paid_unit_price AS spend,
+       o.promised_date,
+       r.po_id IS NOT NULL AS has_receipt
 FROM purchase_orders AS o
-JOIN goods_receipts  AS r USING (po_id)
-JOIN suppliers       AS s USING (supplier_id)
-JOIN products        AS p USING (product_id);
+LEFT JOIN goods_receipts AS r USING (po_id)
+JOIN suppliers AS s USING (supplier_id)
+JOIN products  AS p USING (product_id);
 
 -- Q1 and Q2: delivery
 SELECT supplier_name,
-       COUNT(*)                        AS received_orders,
+       COUNT(is_otif)                  AS eligible_orders,
+       COUNT(lead_time_days)           AS received_orders,
        ROUND(100.0 * AVG(is_otif), 1)  AS otif_pct,
        ROUND(AVG(lead_time_days), 1)   AS avg_lead_time,
        ROUND(STDDEV(lead_time_days),1) AS lead_time_variability
 FROM vw_received_orders
 GROUP BY supplier_name
-ORDER BY otif_pct DESC, lead_time_variability;
+ORDER BY otif_pct DESC NULLS LAST, lead_time_variability;
 
 -- Q3: quality
 SELECT supplier_name,
