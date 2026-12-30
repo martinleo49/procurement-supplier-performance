@@ -96,3 +96,12 @@ SELECT 'suppliers' AS table_name, COUNT(*) AS total_rows FROM suppliers
 UNION ALL SELECT 'products', COUNT(*) FROM products
 UNION ALL SELECT 'purchase_orders', COUNT(*) FROM purchase_orders
 UNION ALL SELECT 'goods_receipts', COUNT(*) FROM goods_receipts;
+
+-- Sync identity sequences after inserting explicit IDs
+SELECT
+  setval(pg_get_serial_sequence('suppliers', 'supplier_id'),
+         (SELECT MAX(supplier_id) FROM suppliers))     AS suppliers,
+  setval(pg_get_serial_sequence('products', 'product_id'),
+         (SELECT MAX(product_id) FROM products))       AS products,
+  setval(pg_get_serial_sequence('purchase_orders', 'po_id'),
+         (SELECT MAX(po_id) FROM purchase_orders))     AS purchase_orders;
