@@ -92,3 +92,7 @@ erDiagram
 ## OTIF Rule
 
 Orders without receipt count as failures once the promised date has passed (cutoff: 2026-12-27). Orders still within the deadline are not evaluated.
+
+## OTIF Rule
+
+Orders without receipt count as failures once the promised date has passed (cutoff: 2026-12-27). Orders still within the deadline are not evaluated.
