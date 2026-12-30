@@ -72,3 +72,23 @@ erDiagram
 
 - The data is fictitious, and supplier behavior (including the yearly price increase) was designed for this exercise.
 - Score weights and thresholds are project assumptions, not a market standard.
+
+## Delivery and Price Details
+
+| Supplier | Avg Lead Time (days) | Lead Time Variability (days) | Paid vs Agreed Price |
+|---|---|---|---|
+| Hanoi Pack Solutions | 21.0 | 3.1 | +1.00% |
+| Mumbai Boxworks | 28.3 | 5.2 | +3.00% |
+| Lima Textiles | 28.5 | 2.3 | +2.00% |
+| Shenzhen Nova Tech | 29.5 | 0.5 | 0.00% |
+| Texas ChemSupply | 32.1 | 1.9 | +0.99% |
+| Seoul Circuit Co | 35.3 | 2.1 | +0.54% |
+| Bavaria Precision GmbH | 39.9 | 1.3 | 0.00% |
+| Milano Meccanica | 51.0 | 7.2 | +6.00% |
+
+- Milano Meccanica has both the longest and the least predictable lead time.
+- Average paid prices by product rose between 4.5% and 5.1% from 2025 to 2026 (a trend built into the fictitious data).
+
+## OTIF Rule
+
+Orders without receipt count as failures once the promised date has passed (cutoff: 2026-12-27). Orders still within the deadline are not evaluated.
